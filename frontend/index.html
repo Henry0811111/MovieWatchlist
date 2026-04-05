@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinematheque — My Watchlist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <h1>Cinematheque</h1>
+      </div>
+      <div class="header-stats" id="headerStats">
+        <span class="stat"><span id="totalCount">—</span> filmer</span>
+        <span class="stat-divider">·</span>
+        <span class="stat"><span id="watchedCount">—</span> sedda</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main layout -->
+  <main class="layout">
+
+    <!-- Sidebar: Add / Edit form -->
+    <aside class="sidebar">
+      <div class="form-card">
+        <h2 class="form-title" id="formTitle">Lägg till film</h2>
+        <form id="movieForm" novalidate>
+          <input type="hidden" id="editId" />
+
+          <div class="field">
+            <label for="title">Titel <span class="req">*</span></label>
+            <input type="text" id="title" placeholder="t.ex. Blade Runner 2049" maxlength="200" />
+            <span class="field-error" id="titleError"></span>
+          </div>
+
+          <div class="field">
+            <label for="director">Regissör <span class="req">*</span></label>
+            <input type="text" id="director" placeholder="t.ex. Denis Villeneuve" maxlength="150" />
+            <span class="field-error" id="directorError"></span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="year">År <span class="req">*</span></label>
+              <input type="number" id="year" placeholder="2024" min="1888" max="2030" />
+              <span class="field-error" id="yearError"></span>
+            </div>
+            <div class="field">
+              <label for="genre">Genre <span class="req">*</span></label>
+              <input type="text" id="genre" placeholder="t.ex. Thriller" maxlength="100" />
+            </div>
+          </div>
+
+          <div class="field" id="watchedSection" style="display:none">
+            <label class="checkbox-label">
+              <input type="checkbox" id="isWatched" />
+              <span class="checkbox-custom"></span>
+              Markera som sedd
+            </label>
+          </div>
+
+          <div class="field" id="ratingSection" style="display:none">
+            <label>Betyg</label>
+            <div class="star-rating" id="starRating">
+              <button type="button" class="star" data-value="1">★</button>
+              <button type="button" class="star" data-value="2">★</button>
+              <button type="button" class="star" data-value="3">★</button>
+              <button type="button" class="star" data-value="4">★</button>
+              <button type="button" class="star" data-value="5">★</button>
+            </div>
+            <input type="hidden" id="rating" />
+            <span class="field-error" id="ratingError"></span>
+          </div>
+
+          <div class="field">
+            <label for="notes">Anteckningar</label>
+            <textarea id="notes" placeholder="Valfria kommentarer..." maxlength="1000" rows="3"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submitBtn">Lägg till</button>
+            <button type="button" class="btn btn-ghost" id="cancelBtn" style="display:none">Avbryt</button>
+          </div>
+        </form>
+      </div>
+    </aside>
+
+    <!-- Main content: movie list -->
+    <section class="content">
+
+      <!-- Filters -->
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Alla</button>
+        <button class="filter-btn" data-filter="unwatched">Osedda</button>
+        <button class="filter-btn" data-filter="watched">Sedda</button>
+        <div class="search-wrap">
+          <input type="text" id="searchInput" class="search-input" placeholder="Sök titel eller regissör…" />
+          <span class="search-icon">⌕</span>
+        </div>
+      </div>
+
+      <!-- Toast notification -->
+      <div class="toast" id="toast"></div>
+
+      <!-- Movie grid -->
+      <div class="movie-grid" id="movieGrid">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Hämtar filmer…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Delete confirm modal -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal">
+      <h3>Ta bort film?</h3>
+      <p id="deleteMovieTitle"></p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="confirmDelete">Ta bort</button>
+        <button class="btn btn-ghost" id="cancelDelete">Avbryt</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
